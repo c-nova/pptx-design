@@ -35,6 +35,22 @@ gh skill install c-nova/pptx-design --all --agent github-copilot --scope user
 
 手で入れるときは、`skills/` の中の 4 つのフォルダを、`~/.copilot/skills/` にコピーします。
 
+### Microsoft Scout で使う
+
+Scout は、`~/.copilot/skills/` にあるスキルを「グローバル」のスキルとして読みます。
+そのため、上と同じコマンドで入れれば、Scout からも使えます。
+
+```
+gh skill install c-nova/pptx-design --all --agent github-copilot --scope user
+```
+
+入れたあとは、Scout を再起動するか、新しい会話を開き、スキル一覧に 4 つが出ることを確認してください。
+Scout のチャットで「pptx-design-first を使って、○○のデッキのシナリオ案を出して」と頼むと、承認の手前で止まります。
+
+- Scout に、同じ名前のスキル（自分で作った `pptx-design-first` など）が、すでにある場合は、一覧に同名が 2 つ出ます。使わないほうを外してください。
+- 標準の `pptx` スキルは、Scout には最初から入っています。
+- Scout で orchestrator（モデルの振り分け）と組み合わせるときは、[AI-Router-Local](https://github.com/c-nova/AI-Router-Local) の Scout 版を入れます。Copilot 版の `orca` は、Scout には不要です。
+
 ## 前提
 
 次のものが、別に必要です。このリポジトリには含みません。
@@ -57,6 +73,7 @@ pptx-design-first スキルを使って、「○○」の 10 枚のデッキを�
 ## 動作の確認状況
 
 - GitHub Copilot CLI で、スキルの読み込み、承認の手前での停止、付属スクリプト（部品、描画、lint）の実行を、各 1 回確認しています。
+- Scout では、`~/.copilot/skills/` に置いたスキルが、グローバルのスキルとして一覧に出ることを確認しています（`japanese-deck-writing` は、そこから読み込まれます）。
 - シナリオ承認から PPTX 完成までの通しと、Copilot アプリの画面での動作は、まだ確認していません。
 - 元は、Microsoft Scout 向けに作ったスキルです。環境に依存する記述を、Copilot 向けに直しています。
 
